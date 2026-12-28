@@ -121,6 +121,30 @@ final class DunningServiceTest extends TestCase {
 		self::assertSame('rechnungen@example.org', $this->dunning->mailSuggestion(self::USER, $this->companyId, (int)$reminder->getId())['to']);
 	}
 
+	/** Entered later, it counts for new invoices only: finalized ones and their reminders stay as they are. */
+	public function testAccountHolderOnNewInvoicesAndTheirReminders(): void {
+		$before = $this->invoice();
+		$companies = Server::get(CompanyService::class);
+		$data = $companies->get(self::USER, $this->companyId)->jsonSerialize();
+		$companies->update(self::USER, $this->companyId, ['accountHolder' => 'Anna Muster'] + $data);
+		// Clients that do not know the field leave it alone
+		unset($data['accountHolder']);
+		self::assertSame('Anna Muster', $companies->update(self::USER, $this->companyId, $data)->getAccountHolder());
+
+		$after = $this->invoice();
+		self::assertSame('Anna Muster', json_decode((string)$after->getCompanySnapshot(), true)['account_holder']);
+		self::assertSame('Muster IT e.U.', json_decode((string)$after->getCompanySnapshot(), true)['name']);
+		$unchanged = $this->reload($before);
+		self::assertSame($before->getCompanySnapshot(), $unchanged->getCompanySnapshot());
+		self::assertSame($before->getContentHash(), $unchanged->getContentHash());
+
+		$letter = fn (Document $d): string => Server::get(InvoicePdfRenderer::class)->renderDunningHtml(
+			json_decode($this->dunning->create(self::USER, $this->companyId, (int)$d->getId())->getSnapshot(), true),
+		);
+		self::assertStringContainsString('Empfänger: Anna Muster', $letter($after));
+		self::assertStringNotContainsString('Empfänger:', $letter($before));
+	}
+
 	public function testPaymentsUpdateStatus(): void {
 		$invoice = $this->invoice();
 		self::assertSame(12000, $invoice->getGrossTotal());
