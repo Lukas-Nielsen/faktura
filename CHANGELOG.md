@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Expenses: reverse charge within the country, e.g. for construction work (#304)
 - Accounting export: separate accounts for cash discounts granted (#313)
 
+### Changed
+- New logo and app icon (#317)
+
 ### Fixed
 - DATEV export: document numbers no longer contain characters DATEV does not allow (#312)
 
