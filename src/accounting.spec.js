@@ -17,6 +17,7 @@ describe('accountGroups', () => {
 			['bu_input_19'],
 		])
 		expect(groups[1].items.map((i) => i.label)).toEqual(['Revenue 19 %', 'Intra-community supplies', 'Cash discounts granted 19 %', 'Cash discounts granted: Intra-community supplies'])
+		expect(groups[1].items.map((i) => i.hint)).toEqual([undefined, undefined, 'Empty: revenue account', 'Empty: revenue account'])
 		expect(groups[2].items.map((i) => i.label)).toEqual(['Uncollectible invoices 19 %', 'Uncollectible invoices without VAT', 'Office'])
 	})
 

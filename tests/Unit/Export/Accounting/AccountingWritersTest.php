@@ -255,4 +255,16 @@ final class AccountingWritersTest extends TestCase {
 		$this->assertSame(AccountingSettings::chartAccounts('SKR04')['cash'], $stored['accounts']['cash']);
 		$this->assertSame('expense_other', AccountingSettings::expenseKey('nonsense'));
 	}
+
+	public function testOnlyDiscountAccountsMayBeEmpty(): void {
+		$this->assertSame('', AccountingSettings::validate('AT', ['chart' => 'EKR'])['accounts']['discount_20']);
+		$settings = AccountingSettings::validate('DE', ['chart' => 'SKR03', 'accounts' => ['discount_19' => ' ', 'discount_7' => '8730']]);
+		$this->assertSame(['', '8730', '8743'], [$settings['accounts']['discount_19'], $settings['accounts']['discount_7'], $settings['accounts']['discount_ic_supply']]);
+		$company = new Company();
+		$company->setCountryCode('DE');
+		$company->setAccountingSettings(json_encode($settings));
+		$this->assertSame($settings['accounts'], AccountingSettings::of($company)['accounts']);
+		$this->expectException(ValidationException::class);
+		AccountingSettings::validate('AT', ['chart' => 'EKR', 'accounts' => ['revenue_20' => '']]);
+	}
 }

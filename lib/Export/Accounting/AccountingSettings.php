@@ -29,7 +29,10 @@ use OCA\Faktura\Expense\ExpenseCategories;
  * input tax (DATEV document 0907049).
  *
  * Cash discounts granted have accounts of their own, in DATEV automatic ones like
- * those of the revenue. A VAT case without one here uses its revenue account.
+ * those of the revenue. A VAT case without one here, or with an empty one, uses its
+ * revenue account. Empty is the default in Austria, where the charts differ: 4410 is
+ * 20 % in school charts, 10 % in the RZL help and intra-community supplies in BMD
+ * charts, and a wrong account that exists is imported without a message.
  *
  * Import VAT has an account of its own: in DATEV one with a function for Kz 62
  * (F 35000), so without a BU-Schlüssel; for RZL the "Pflichtkonto" of KZ 061 or
@@ -104,8 +107,8 @@ final class AccountingSettings {
 			'revenue_20' => '4000', 'revenue_13' => '4013', 'revenue_10' => '4010', 'revenue_4_9' => '4049', 'revenue_ic_supply' => '4150',
 			'revenue_export' => '4100', 'revenue_rc_eu' => '4160', 'revenue_rc_domestic' => '4170',
 			'revenue_small_business' => '4180', 'revenue_exempt' => '4190', 'revenue_not_taxable' => '4195',
-			'discount_20' => '4410', 'discount_13' => '4412', 'discount_10' => '4411', 'discount_4_9' => '4413',
-			'discount_ic_supply' => '4415', 'discount_export' => '4416',
+			'discount_20' => '', 'discount_13' => '', 'discount_10' => '', 'discount_4_9' => '', 'discount_ic_supply' => '',
+			'discount_export' => '', 'discount_rc_eu' => '', 'discount_rc_domestic' => '', 'discount_small_business' => '', 'discount_not_taxable' => '',
 			'bad_debts_20' => '7804', 'bad_debts_13' => '7806', 'bad_debts_10' => '7805', 'bad_debts_4_9' => '7803', 'bad_debts_0' => '7807',
 			'expense_goods' => '5000', 'expense_subcontractors' => '5800', 'expense_staff' => '6000',
 			'expense_depreciation' => '7000', 'expense_low_value_assets' => '7010', 'expense_maintenance' => '7200',
@@ -155,7 +158,7 @@ final class AccountingSettings {
 		$chart = in_array($stored['chart'] ?? null, self::CHARTS[$company->getCountryCode()] ?? [], true) ? (string)$stored['chart'] : $defaults['chart'];
 		$accounts = self::DEFAULTS[$chart];
 		foreach ((array)($stored['accounts'] ?? []) as $key => $value) {
-			if (isset($accounts[$key]) && is_string($value) && preg_match('/^\d{1,9}$/', $value) === 1) {
+			if (isset($accounts[$key]) && is_string($value) && (preg_match('/^\d{1,9}$/', $value) === 1 || ($value === '' && self::isOptional($key)))) {
 				$accounts[$key] = $value;
 			}
 		}
@@ -207,6 +210,10 @@ final class AccountingSettings {
 		$raw = is_array($input['accounts'] ?? null) ? $input['accounts'] : [];
 		foreach ($accounts as $key => $default) {
 			$value = trim((string)($raw[$key] ?? $default));
+			if ($value === '' && self::isOptional($key)) {
+				$accounts[$key] = '';
+				continue;
+			}
 			if (preg_match('/^\d{1,9}$/', $value) !== 1 || (int)$value === 0) {
 				$errors['accounts.' . $key] = 'Invalid account';
 				continue;
@@ -249,6 +256,11 @@ final class AccountingSettings {
 	 */
 	public static function firstCreditor(string $chart): string {
 		return $chart === 'EKR' ? '33001' : '70001';
+	}
+
+	/** An empty account for cash discounts stands for the revenue account of the invoice. */
+	private static function isOptional(string $key): bool {
+		return str_starts_with($key, 'discount_');
 	}
 
 	/** Account key of an expense category. */

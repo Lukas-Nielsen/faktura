@@ -136,7 +136,7 @@ class BookingCollector {
 			} else {
 				$loss = str_replace('revenue_', 'discount_', $key);
 			}
-			$key = isset($accounts[$loss]) ? $loss : $key;
+			$key = ($accounts[$loss] ?? '') !== '' ? $loss : $key;
 			$gross = $t['base'] + $t['tax'];
 			if ($gross === 0 || !isset($accounts[$key])) {
 				continue; // a missing account is reported with the invoice

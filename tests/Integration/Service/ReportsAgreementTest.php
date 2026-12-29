@@ -656,9 +656,11 @@ final class ReportsAgreementTest extends TestCase {
 		$income = $this->summary(2026)['income'];
 		self::assertSame([1076900, array_sum(array_column($vat, 0))], [$income['net'], $income['tax']]);
 		self::assertSame($at ? [0, 1282490, -979000, -97900] : [0, 1269763, -979000 - 186010, -97900 - 6853],
-			$at ? [$export['20000'], $export['2800'], $export['4000'] + $export['4410'], $export['4010'] + $export['4411']]
+			$at ? [$export['20000'], $export['2800'], $export['4000'], $export['4010']]
 				: [$export['10000'], $export['1200'], $export['8400'] + $export['8736'], $export['8300'] + $export['8731']], 'revenue less the discounts');
-		self::assertSame($at ? [21000, 2100] : [24990, 2247], $at ? [$export['4410'], $export['4411']] : [$export['8736'], $export['8731']]);
+		if (!$at) {
+			self::assertSame([24990, 2247], [$export['8736'], $export['8731']]);
+		}
 	}
 
 	public function testDeliveryNoteHasNoAmounts(): void {
