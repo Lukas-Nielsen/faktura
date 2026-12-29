@@ -126,15 +126,17 @@ class BookingCollector {
 			);
 		}
 
-		// Cash discounts go back on the revenue account of the invoice, with their VAT. So does what
-		// was written off without VAT, as the VAT return takes it off the same field.
+		// Cash discounts go to their own account, with their VAT; without one to the revenue account of
+		// the invoice. So does what was written off without VAT, as the VAT return takes it off the same field.
 		foreach ($this->paidTaxes->discounts($companyId, $from, $to) as $t) {
 			$case = $t['category'] === 'E' ? 'small_business' : self::revenueCase($t['category'], $t['buyer_country'], $company);
 			$key = $case === 'standard' ? 'revenue_' . str_replace('.', '_', ScaledDecimal::toString($t['rate_e6'])) : 'revenue_' . $case;
 			if ($t['write_off']) {
 				$loss = $case === 'standard' ? str_replace('revenue_', 'bad_debts_', $key) : ($t['category'] === 'E' ? 'bad_debts_0' : $key);
-				$key = isset($accounts[$loss]) ? $loss : $key;
+			} else {
+				$loss = str_replace('revenue_', 'discount_', $key);
 			}
+			$key = isset($accounts[$loss]) ? $loss : $key;
 			$gross = $t['base'] + $t['tax'];
 			if ($gross === 0 || !isset($accounts[$key])) {
 				continue; // a missing account is reported with the invoice

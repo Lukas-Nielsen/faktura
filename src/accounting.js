@@ -25,6 +25,8 @@ export function accountGroups(accounts, categories) {
 			groups[2].items.push({ key, label: rate === '0' ? t('faktura', 'Uncollectible invoices without VAT') : t('faktura', 'Uncollectible invoices {rate} %', { rate }) })
 		} else if (key.startsWith('revenue_')) {
 			groups[1].items.push({ key, label: revenueLabel(key.slice(8)) })
+		} else if (key.startsWith('discount_')) {
+			groups[1].items.push({ key, label: discountLabel(key.slice(9)) })
 		} else if (key === 'fixed_assets') {
 			groups[2].items.push({ key, label: t('faktura', 'Fixed assets (from the asset register)') })
 		} else if (key.startsWith('expense_')) {
@@ -84,6 +86,13 @@ function revenueLabel(key) {
 		zero_rate: t('faktura', 'Revenue 0 % (zero rate, § 12 (3) UStG)'),
 		not_taxable: t('faktura', 'Not taxable here'),
 	}[key] ?? key
+}
+
+/** @param {string} key rate or VAT case of a cash discount granted */
+function discountLabel(key) {
+	return /^\d+(_\d+)?$/.test(key)
+		? t('faktura', 'Cash discounts granted {rate} %', { rate: key.replace('_', ',') })
+		: t('faktura', 'Cash discounts granted: {what}', { what: revenueLabel(key) })
 }
 
 /**

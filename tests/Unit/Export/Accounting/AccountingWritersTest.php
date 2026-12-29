@@ -72,6 +72,15 @@ final class AccountingWritersTest extends TestCase {
 		$this->assertStringContainsString("B\xFCrobedarf", $out);
 	}
 
+	/** Belegfeld 1: other characters become a hyphen, so that different numbers stay different */
+	public function testDatevDocumentNumber(): void {
+		$field = static fn (string $number): string => str_getcsv(explode("\r\n", (new DatevWriter())->write([self::revenue('invoice', $number, 100, 19, 19)], self::datevSettings(), '2026-03-01', '2026-03-31', 'x', new DateTimeImmutable()))[2], ';', '"', '')[10];
+		$this->assertSame('RE-2026-0001', $field('RE_2026_0001'));
+		$this->assertSame('$&%*+-/aZ9', $field('$&%*+-/aZ9'));
+		$this->assertSame(['2026-1-11', '2026-11-1', 'B-R-7'], [$field('2026.1.11'), $field('2026.11.1'), $field('BÜR 7')]);
+		$this->assertSame(['0001', 36], [substr($field(str_repeat('A', 50) . '-0001'), -4), strlen($field(str_repeat('A', 50) . '-0001'))]);
+	}
+
 	public function testDatevNeedsNumbersAndOneFiscalYear(): void {
 		$writer = new DatevWriter();
 		try {

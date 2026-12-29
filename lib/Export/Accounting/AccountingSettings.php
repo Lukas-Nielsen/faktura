@@ -28,6 +28,9 @@ use OCA\Faktura\Expense\ExpenseCategories;
  * keys of its own, for small businesses and private shares those without
  * input tax (DATEV document 0907049).
  *
+ * Cash discounts granted have accounts of their own, in DATEV automatic ones like
+ * those of the revenue. A VAT case without one here uses its revenue account.
+ *
  * Import VAT has an account of its own: in DATEV one with a function for Kz 62
  * (F 35000), so without a BU-Schlüssel; for RZL the "Pflichtkonto" of KZ 061 or
  * 083. RZL prescribes no numbers: 2512 is the example of its manual, 2510 is
@@ -47,6 +50,8 @@ final class AccountingSettings {
 			'revenue_19' => '8400', 'revenue_7' => '8300', 'revenue_ic_supply' => '8125', 'revenue_export' => '8120',
 			'revenue_rc_eu' => '8336', 'revenue_rc_domestic' => '8337', 'revenue_small_business' => '8195',
 			'revenue_exempt' => '8100', 'revenue_zero_rate' => '8290', 'revenue_not_taxable' => '8338',
+			'discount_19' => '8736', 'discount_7' => '8731', 'discount_ic_supply' => '8743', 'discount_export' => '8705',
+			'discount_rc_eu' => '8742', 'discount_rc_domestic' => '8741', 'discount_zero_rate' => '8734',
 			'bad_debts_19' => '2406', 'bad_debts_7' => '2401', 'bad_debts_0' => '2400',
 			'expense_goods' => '3200', 'expense_subcontractors' => '3100', 'expense_staff' => '4100',
 			'expense_depreciation' => '4830', 'expense_low_value_assets' => '4855', 'expense_maintenance' => '4260',
@@ -72,6 +77,8 @@ final class AccountingSettings {
 			'revenue_19' => '4400', 'revenue_7' => '4300', 'revenue_ic_supply' => '4125', 'revenue_export' => '4120',
 			'revenue_rc_eu' => '4336', 'revenue_rc_domestic' => '4337', 'revenue_small_business' => '4185',
 			'revenue_exempt' => '4100', 'revenue_zero_rate' => '4290', 'revenue_not_taxable' => '4338',
+			'discount_19' => '4736', 'discount_7' => '4731', 'discount_ic_supply' => '4743', 'discount_export' => '4705',
+			'discount_rc_eu' => '4742', 'discount_rc_domestic' => '4741', 'discount_zero_rate' => '4734',
 			'bad_debts_19' => '6936', 'bad_debts_7' => '6931', 'bad_debts_0' => '6930',
 			'expense_goods' => '5200', 'expense_subcontractors' => '5900', 'expense_staff' => '6000',
 			'expense_depreciation' => '6220', 'expense_low_value_assets' => '6260', 'expense_maintenance' => '6335',
@@ -97,6 +104,8 @@ final class AccountingSettings {
 			'revenue_20' => '4000', 'revenue_13' => '4013', 'revenue_10' => '4010', 'revenue_4_9' => '4049', 'revenue_ic_supply' => '4150',
 			'revenue_export' => '4100', 'revenue_rc_eu' => '4160', 'revenue_rc_domestic' => '4170',
 			'revenue_small_business' => '4180', 'revenue_exempt' => '4190', 'revenue_not_taxable' => '4195',
+			'discount_20' => '4410', 'discount_13' => '4412', 'discount_10' => '4411', 'discount_4_9' => '4413',
+			'discount_ic_supply' => '4415', 'discount_export' => '4416',
 			'bad_debts_20' => '7804', 'bad_debts_13' => '7806', 'bad_debts_10' => '7805', 'bad_debts_4_9' => '7803', 'bad_debts_0' => '7807',
 			'expense_goods' => '5000', 'expense_subcontractors' => '5800', 'expense_staff' => '6000',
 			'expense_depreciation' => '7000', 'expense_low_value_assets' => '7010', 'expense_maintenance' => '7200',
