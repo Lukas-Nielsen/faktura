@@ -139,6 +139,9 @@ final class AccountingExportServiceTest extends TestCase {
 		$paid = $of($invoice->getNumber());
 		$this->assertSame([['1200,00', '0,00', '0'], ['0,00', '24,00', '99'], ['0,00', '1176,00', '99']], array_map(static fn (array $r): array => [$r[6], $r[7], $r[18]], $paid));
 		$this->assertCount(1, array_unique(array_column($paid, 2)));
+		// The discount has an account of its own, with the VAT key of the invoice
+		$this->assertSame([['20,00', '0,00', '-4,00', '20', '2', '99']], array_values(array_map(static fn (array $r): array => [$r[6], $r[7], $r[8], $r[16], $r[17], $r[18]],
+			array_filter($rows, static fn (array $r): bool => $r[14] === $invoice->getNumber() && $r[0] === '4410'))));
 		$refunded = $of($credit->getNumber());
 		// The credit note takes the discount back, so only the money received is to be paid back
 		$this->assertSame([['0,00', '1200,00', '0'], ['0,00', '-24,00', '99'], ['1176,00', '0,00', '99']], array_map(static fn (array $r): array => [$r[6], $r[7], $r[18]], $refunded));

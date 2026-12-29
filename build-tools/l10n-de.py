@@ -2491,6 +2491,8 @@ T = {
     "Goods owned as security": "Sicherungseigentum",
     "{what} (reverse charge within the country)": "{what} (Reverse Charge im Inland)",
     "BU key {what} {rate} %": "BU-Schlüssel {what} {rate} %",
+    "Cash discounts granted {rate} %": "Gewährte Skonti {rate} %",
+    "Cash discounts granted: {what}": "Gewährte Skonti: {what}",
     "This only applies if your company was itself hired for the construction work, or usually does construction work. Otherwise the supplier has to charge VAT.": "Das gilt nur, wenn Ihr Unternehmen selbst mit der Bauleistung beauftragt wurde oder üblicherweise Bauleistungen erbringt. Sonst muss der Lieferant Umsatzsteuer verrechnen.",
     "This only applies if your company itself regularly does construction work. Otherwise the supplier has to charge VAT.": "Das gilt nur, wenn Ihr Unternehmen selbst nachhaltig Bauleistungen erbringt. Sonst muss der Lieferant Umsatzsteuer berechnen.",
     "This only applies if your company itself regularly cleans buildings. Otherwise the supplier has to charge VAT.": "Das gilt nur, wenn Ihr Unternehmen selbst nachhaltig Gebäude reinigt. Sonst muss der Lieferant Umsatzsteuer berechnen.",

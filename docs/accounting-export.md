@@ -60,6 +60,17 @@ amount and its VAT for what was paid by mistake, as the VAT return contains
 that VAT and the file does not, and `overpaid` for reminder fees and interest,
 which have no VAT.
 
+A cash discount granted to a customer is booked on the day of the payment
+against an account of its own ("Cash discounts granted"), with its VAT, and clears the
+open item together with the payment. Defaults: SKR03 8736 (19 %), 8731 (7 %),
+8743 (intra-community supply), 8742 (EU services), 8741 (domestic reverse
+charge), 8705 (export), 8734 (zero rate); SKR04 the same with 4 in front
+(4736 and so on); EKR 4410 (20 %), 4411 (10 %), 4412 (13 %), 4413 (4.9 %), 4415
+(intra-community supply), 4416 (export). In DATEV they are automatic accounts like those of the
+revenue. The EKR numbers follow common Austrian charts of accounts, 4413 is a
+suggestion of Faktura; RZL stops the import at an account that does not exist.
+VAT cases without such an account (e.g. small business) use the revenue account.
+
 An invoice written off as uncollectible is booked on its day against the
 account for bad debts of its VAT rate ("Uncollectible invoices"), with its VAT,
 and clears the open item. If the customer pays after all, the same entry is
@@ -139,7 +150,7 @@ with 9, because invoices and credit notes often have the same digits).
 The settings hold the chart (SKR03 or SKR04 in Germany, EKR in Austria) and
 one account per key: money accounts, revenue per rate and per VAT case
 (intra-community supply, export, EU services, domestic reverse charge, small
-business, exempt, German zero rate, not taxable), bad debts per rate, and one expense account per category.
+business, exempt, German zero rate, not taxable), cash discounts granted, bad debts per rate, and one expense account per category.
 "Fixed assets" (default SKR03 0490, SKR04 0690, EKR 0600) takes purchases that are in
 the asset register; their depreciation is not exported, the tax advisor books
 it from the register. Low-value assets written off at once stay on the
@@ -167,7 +178,18 @@ change the settings.
   reported as a warning (`no_tax_key`).
 - EU VAT ID of the buyer in column "EU-Mitgliedstaat u. UStID" for
   intra-community supplies and EU services.
+- Belegfeld 1 (document number) allows letters, digits and `$ & % * + - /`, at
+  most 36 characters (DATEV document 1003221). Other characters become a
+  hyphen; of a longer number the end is kept.
 - Batches are not locked (Festschreibung 0).
+
+### Check the file before you send it
+
+Eichpunkt, a German bookkeeping service, offers a free page that checks DATEV
+booking files: <https://eichpunkt.de/werkzeuge/buchungsstapel-pruefen/> (in
+German). It is an external page that does not belong to Faktura. According to
+the page, your browser reads the file itself and nothing is uploaded. It only checks the format;
+what counts is the import log in DATEV.
 
 ## RZL
 

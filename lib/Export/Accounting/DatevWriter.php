@@ -146,9 +146,14 @@ final class DatevWriter {
 		};
 	}
 
-	/** Belegfeld 1 allows letters, digits and $ & % * + - / only. */
+	/**
+	 * Belegfeld 1 allows letters, digits and $ & % * + - / only, at most 36
+	 * (DATEV document 1003221). Other characters become a hyphen instead of
+	 * being left out, so that 2026.1.11 and 2026.11.1 stay different; a longer
+	 * number keeps its end, where the running number usually is.
+	 */
 	private static function documentField(string $number): string {
-		return mb_substr((string)preg_replace('/[^A-Za-z0-9_$&%*+\-\/]/', '', $number), 0, 36);
+		return substr((string)preg_replace('/[^A-Za-z0-9$&%*+\-\/]/u', '-', $number), -36);
 	}
 
 	private static function label(string $label): string {
