@@ -518,6 +518,7 @@ T = {
  "Return debit": "Rücklastschrift",
  "returned": "zurückgebucht",
  "Account holder": "Kontoinhaber:in",
+ "Used as the payee on invoices and payment reminders. Leave empty to use the company name.": "Steht als Empfänger auf Rechnungen und Mahnungen. Leer lassen, wenn das Konto auf den Firmennamen läuft.",
  "Already in a direct debit file": "Bereits in einer Lastschriftdatei",
  "BIC (optional)": "BIC (optional)",
  "Book as paid": "Als bezahlt buchen",

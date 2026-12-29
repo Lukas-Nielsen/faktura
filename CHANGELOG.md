@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
-- Company settings: optional bank account holder for invoice payment details
+- Company settings: bank account holder that differs from the company name, for invoices and reminders (#307)
 - Customers: a page per customer with contact details and all documents (#297)
 - Customers: separate e-mail address for invoices and reminders (#295)
 - Send by e-mail: add more attachments from Files or from the computer (#296)
