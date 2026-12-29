@@ -72,7 +72,7 @@ describe('DocumentList', () => {
 		expect(chip.find('.chip__count').text()).toBe('1')
 		await chip.trigger('click')
 		expect(wrapper.find('tbody').text()).toContain('RE-OLD')
-		expect(wrapper.find('tbody').text().replace(',', '.')).toContain('30.00 EUR')
+		expect(wrapper.find('tbody').text().replace(/,/g, '.')).toContain('30.00 EUR')
 		expect(wrapper.find('tbody').text()).not.toContain('RE-1')
 	})
 

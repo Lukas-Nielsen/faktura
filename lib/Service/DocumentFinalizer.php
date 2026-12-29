@@ -388,6 +388,10 @@ class DocumentFinalizer {
 		if (($c->getPeppolId() ?? '') !== '') {
 			$snapshot['peppol_id'] = $c->getPeppolId();
 		}
+		// Only present when set, so old invoice snapshots and hashes stay reproducible
+		if (($c->getAccountHolder() ?? '') !== '') {
+			$snapshot['account_holder'] = $c->getAccountHolder();
+		}
 		return $snapshot;
 	}
 

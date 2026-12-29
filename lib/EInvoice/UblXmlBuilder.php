@@ -324,7 +324,7 @@ final class UblXmlBuilder {
 			}
 			$account = $this->cac($means, 'PayeeFinancialAccount');
 			$this->cbc($account, 'ID', self::compact($iban));
-			if (($name = self::str($d->seller['name'] ?? null)) !== null) {
+			if (($name = self::str($d->seller['account_holder'] ?? $d->seller['name'] ?? null)) !== null) {
 				$this->cbc($account, 'Name', $name);
 			}
 			if (($bic = self::str($d->seller['bic'] ?? null)) !== null) {

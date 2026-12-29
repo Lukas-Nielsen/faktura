@@ -91,7 +91,7 @@ final class CiiXmlBuilder {
 		} elseif ($iban !== null) {
 			$doc->addDocumentPaymentMeanToCreditTransfer(
 				self::compact($iban),
-				self::str($d->seller['name'] ?? null),
+				self::str($d->seller['account_holder'] ?? $d->seller['name'] ?? null),
 				null,
 				self::str($d->seller['bic'] ?? null),
 				$d->type === 'invoice' ? $d->number : null,

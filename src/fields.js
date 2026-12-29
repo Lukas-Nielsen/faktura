@@ -115,6 +115,7 @@ export function companyFields() {
 		{ key: 'iban', label: 'IBAN' },
 		{ key: 'bic', label: 'BIC' },
 		{ key: 'bankName', label: t('faktura', 'Bank') },
+		{ key: 'accountHolder', label: t('faktura', 'Account holder'), helper: t('faktura', 'Used as the payment recipient on invoices. Leave empty to use the company name.') },
 		{ key: 'sepaCreditorId', label: t('faktura', 'SEPA creditor ID'), helper: t('faktura', 'Only for SEPA direct debits, e.g. AT12ZZZ00000000001') },
 		{ key: 'section-cash', type: 'section', label: t('faktura', 'Cash book') },
 		{
