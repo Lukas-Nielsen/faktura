@@ -9,7 +9,7 @@ import { domesticVatCases } from './expenses.js'
  *
  * @param {object} accounts key => account number of the chosen chart
  * @param {Array<{key: string, label: string}>} categories expense categories
- * @return {Array<{title: string, items: Array<{key: string, label: string}>}>} groups
+ * @return {Array<{title: string, items: Array<{key: string, label: string, hint?: string}>}>} groups
  */
 export function accountGroups(accounts, categories) {
 	const label = new Map(categories.map((c) => [c.key, c.label]))
@@ -26,7 +26,7 @@ export function accountGroups(accounts, categories) {
 		} else if (key.startsWith('revenue_')) {
 			groups[1].items.push({ key, label: revenueLabel(key.slice(8)) })
 		} else if (key.startsWith('discount_')) {
-			groups[1].items.push({ key, label: discountLabel(key.slice(9)) })
+			groups[1].items.push({ key, label: discountLabel(key.slice(9)), hint: t('faktura', 'Empty: revenue account') })
 		} else if (key === 'fixed_assets') {
 			groups[2].items.push({ key, label: t('faktura', 'Fixed assets (from the asset register)') })
 		} else if (key.startsWith('expense_')) {

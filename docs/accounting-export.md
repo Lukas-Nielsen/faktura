@@ -65,11 +65,25 @@ against an account of its own ("Cash discounts granted"), with its VAT, and clea
 open item together with the payment. Defaults: SKR03 8736 (19 %), 8731 (7 %),
 8743 (intra-community supply), 8742 (EU services), 8741 (domestic reverse
 charge), 8705 (export), 8734 (zero rate); SKR04 the same with 4 in front
-(4736 and so on); EKR 4410 (20 %), 4411 (10 %), 4412 (13 %), 4413 (4.9 %), 4415
-(intra-community supply), 4416 (export). In DATEV they are automatic accounts like those of the
-revenue. The EKR numbers follow common Austrian charts of accounts, 4413 is a
-suggestion of Faktura; RZL stops the import at an account that does not exist.
-VAT cases without such an account (e.g. small business) use the revenue account.
+(4736 and so on), as in DATEV's charts for 2026. In DATEV they are automatic
+accounts like those of the revenue, so they get no BU-Schlüssel. An empty
+account means the revenue account of the invoice, and so does a VAT case without
+such an account (e.g. small business in Germany).
+
+In Austria the accounts are empty at first, because the charts differ. Please ask
+your tax advisor for the numbers and enter them in the settings:
+
+| | 20 % | 10 % | 13 % | Export | EU supply | EU services | Construction work |
+|---|---|---|---|---|---|---|---|
+| RZL online help, chart "FIBU Next" | 4420 | 4410 | | 4400 | 4455 | 4465 | 4456 |
+| RZL brochures | 4452 | | | 4450 | 4455 | | |
+| BMD charts, as published by an accounting firm | 4400 | 4401 | 4402 | 4405 | 4410 | 4413 | 4407 |
+| School charts | 4410 | 4411 | 4412 | 4416 | 4415 | | |
+
+None of them has an account for 4.9 % yet. If an account does not exist in RZL,
+the import stops until it has been created there by hand, and then goes on (RZL
+manual for data import, 2.1.2). An account that exists with another meaning is
+booked without a message.
 
 An invoice written off as uncollectible is booked on its day against the
 account for bad debts of its VAT rate ("Uncollectible invoices"), with its VAT,
